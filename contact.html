@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPRIM - École Professionnelle Accréditée Meknès</title>
+    <link rel="icon" type="./image/logo eprim 4.jpeg" href="./image/logo eprim 4.jpeg">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="./index.css">
+    <link rel="stylesheet" href="./contact.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+   
+    
+    <style>
+        body { font-family: 'Poppins', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
+        .brand-navy { background-color: #003366; } 
+        .brand-red-text { color: #E31E24; } 
+        .navigation-blur { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+
+        /* --- Link Hover Effect --- */
+        .nav-link-custom { position: relative; transition: 0.3s; }
+        .nav-link-custom::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -5px; left: 0; background-color: #E31E24; transition: 0.3s;
+        }
+        .nav-link-custom:hover::after { width: 100%; }
+
+        /* --- Full Screen Overlay --- */
+        #site-navigation {
+            position: fixed; top: 0; right: -100%; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #003366 0%, #001a33 100%);
+            z-index: 100; transition: right 0.6s cubic-bezier(0.77,0.2,0.05,1.0);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        #site-navigation.is-open { right: 0; }
+        #site-navigation a {
+            font-size: 2.2rem; font-weight: 700; color: white; margin: 1.2rem 0;
+            opacity: 0; transform: translateY(30px); transition: 0.4s ease;
+        }
+        #site-navigation.is-open a { opacity: 1; transform: translateY(0); }
+
+        /* Toggle Box Custom */
+        .ui-menu-toggle { cursor: pointer; z-index: 110; position: relative; padding: 5px; }
+        .ui-menu-toggle div { width: 28px; height: 3px; background-color: #003366; margin: 6px; transition: 0.4s; }
+        .active-toggle .bar-top { transform: rotate(-45deg) translate(-6px, 7px); background-color: white; }
+        .active-toggle .bar-mid { opacity: 0; }
+        .active-toggle .bar-bot { transform: rotate(45deg) translate(-6px, -7px); background-color: white; }
+
+        /* --- Cards UI --- */
+        .course-wrapper { position: relative; overflow: hidden; border-radius: 20px; }
+        .course-wrapper img { transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .course-overlay {
+            position: absolute; inset: 0; background: rgba(0, 0, 0, 0); 
+            transition: 0.4s ease; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+        }
+        .course-wrapper:hover img { transform: scale(1.1); filter: brightness(0.4); }
+        .course-wrapper:hover .course-overlay { background: rgba(0, 0, 0, 0.5); }
+
+        .btn-action-more {
+            opacity: 0; transform: translateY(30px); transition: 0.4s ease;
+            background-color: white; color: #003366; padding: 12px 28px;
+            border-radius: 50px; font-weight: 700;
+        }
+        .course-wrapper:hover .btn-action-more { opacity: 1; transform: translateY(0); }
+        .btn-action-more:hover { background-color: #E31E24 !important; color: white !important; }
+
+        /* --- Footer Wave Decoration --- */
+        .wave-container {
+            position: absolute; top: -99px; left: 0; width: 100%; height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg"><path fill="%23003366" d="M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,144C672,139,768,181,864,181.3C960,181,1056,139,1152,122.7C1248,107,1344,117,1392,122.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+        }
+
+      
+        @keyframes float-effect { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes pulse-green-effect { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+    </style>
+</head>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<body class="bg-gray-50">
+
+  
+
+    <nav class="navigation-blur sticky top-0 z-50 py-4 px-8 flex justify-between items-center border-b border-gray-100">
+        <div data-aos="fade-right" data-aos-duration="1000">
+            <img src="./image/logo eprim 4.jpeg" alt="Logo EPRIM" class="h-14 md:h-16">
+        </div>
+        
+        <div class="hidden md:flex space-x-12 font-bold text-gray-600 uppercase text-xs tracking-widest">
+            <a href="./index.html" class="nav-link-custom" data-aos="fade-down" data-aos-delay="200">Accueil</a>
+            <a href="./Formation.html" class="nav-link-custom" data-aos="fade-down" data-aos-delay="400">Formations</a>
+            <a href="./contact.html" class="nav-link-custom" data-aos="fade-down" data-aos-delay="600">Contact</a>
+             <a href="./inscription.html" class="nav-link-custom" data-aos="fade-down" data-aos-delay="600">Inscription</a>
+        </div>
+        
+        <div class="flex items-center space-x-6" data-aos="fade-left" data-aos-duration="1000">
+            <img src="./image/logo acredite.jpeg" alt="Accrédité par l'État" class="h-10 hidden lg:block border-r pr-6 border-gray-200">
+            <div class="ui-menu-toggle" id="ui-trigger-btn">
+                <div class="bar-top"></div>
+                <div class="bar-mid"></div>
+                <div class="bar-bot"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="site-navigation">
+        <a href="./index.html" style="transition-delay: 0.1s;">ACCUEIL</a>
+        <a href="./Formation.html" style="transition-delay: 0.2s;">FORMATIONS</a>
+        <a href="./contact.html" style="transition-delay: 0.3s;">CONTACT</a>
+        <a href="./inscription.html" style="transition-delay: 0.3s;">Inscription</a>
+        <img src="./image/logo eprim 4.jpeg" class="h-16 mt-20 bg-white p-3 rounded-lg shadow-xl">
+    </div>
+
+ 
+  <section class="min-h-screen bg-white overflow-hidden font-sans">
+    
+    <div class="py-24 bg-[#003366] text-center relative">
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <h1 class="text-4xl md:text-6xl font-black text-white mb-6">
+                EPRIM Meknès : <br>
+                <span id="typed-text" class="text-[#E31E24]"></span>
+            </h1>
+            <p class="text-blue-100/70 text-lg font-light">Inscrivez-vous dès maintenant pour Commencer Votre Parcours Professionnelle</p>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 -mt-12 pb-20 relative z-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            
+            <div class="lg:col-span-7 bg-white p-8 md:p-12 rounded-[3rem] shadow-2xl border border-slate-50" 
+                 data-aos="fade-right" data-aos-duration="1000">
+                
+          <form id="contactForm" class="space-y-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <input type="text" id="from_name" name="nom" placeholder="Nom Complet" class="custom-input" required>
+        
+        <input type="tel" id="user_tel" name="telephone" placeholder="Téléphone" class="custom-input" required>
+    </div>
+    
+    <input type="email" id="user_email" name="email" placeholder="Email" class="custom-input" required>
+    
+    <textarea id="message" name="message" placeholder="Votre message..." rows="4" class="custom-input resize-none" required></textarea>
+
+    <button type="submit" class="btn-pro-eprim">
+        ENVOYER LE MESSAGE
+    </button>
+</form>
+            </div>
+
+        <div class="lg:col-span-5 py-10">
+    <h3 class="text-4xl font-black text-[#003366] mb-12 relative inline-block tracking-tighter uppercase">
+    Contact Info
+    <span class="absolute -bottom-2 left-0 w-16 h-2 bg-[#E31E24] rounded-full"></span>
+</h3>
+    
+   <div class="space-y-8">
+    <div class="contact-item-luxury" data-aos="fade-up">
+        <div class="icon-wrapper">
+            <img src="https://cdn-icons-png.flaticon.com/512/724/724664.png" class="w-8 h-8">
+        </div>
+        <div>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-black mb-1">Téléphone</p>
+            <span class="text-xl font-bold text-slate-800 tracking-tight">+212 5 35 55 74 16</span>
+        </div>
+    </div>
+
+    <div class="contact-item-luxury" data-aos="fade-up" data-aos-delay="200">
+        <div class="icon-wrapper">
+            <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" class="w-8 h-8">
+        </div>
+        <div>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-black mb-1">Email Support</p>
+            <span class="text-xl font-bold text-slate-800 tracking-tight">Eprim2000@hotmail.com</span>
+        </div>
+    </div>
+</div>
+
+        </div>
+    </div>
+</div>
+          
+
+           
+    
+
+
+                </div>
+
+             <div class="rounded-[2.5rem] overflow-hidden h-64 border-4 border-white shadow-lg shadow-slate-200">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13264.409395295171!2d-5.540629!3d33.8961848!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd9f450016eb1011%3A0xefaa37f810454d9c!2sEPRIM%20(%C3%89cole%20Professionnelle%20d&#39;Informatique%20et%20de%20Management)!5e0!3m2!1sen!2sma!4v1712227740000!5m2!1sen!2sma" class="w-full h-full grayscale group-hover:grayscale-0 transition-all duration-500 border-0"></iframe>
+                </div>
+        
+
+        </div>
+    </div>
+</section>
+
+  <footer class="site-footer">
+    <div class="footer-wave-shape"></div>
+    
+    <div class="container mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+        
+        <div data-aos="fade-up" data-aos-delay="100">
+            <img src="./image/logo eprim 4.jpeg" class="h-14 mb-6 bg-white p-2 rounded shadow-lg">
+            <p class="text-gray-400 text-sm leading-relaxed font-light">
+                L'excellence en formation digitale à Meknès. Forgez votre avenir avec un diplôme accrédité par l'État
+            </p>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="300">
+            <h4 class="footer-column-title">Navigation</h4>
+            <ul class="space-y-3 text-gray-400 text-sm">
+                <li><a href="#" class="hover:text-white transition-all">Accueil</a></li>
+                <li><a href="#formations" class="hover:text-white transition-all">Nos Filières</a></li>
+                <li><a href="#" class="hover:text-white transition-all">Inscription</a></li>
+                <li><a href="#" class="hover:text-white transition-all">Contact</a></li>
+            </ul>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="500">
+            <h4 class="footer-column-title">Contact </h4>
+            <ul class="space-y-4 text-gray-400 text-sm">
+                <li class="flex items-center"><i class="fas fa-map-marker-alt mr-3 text-[#E31E24]"></i> Meknès, Maroc, Avenue Ibn khaldoune </li>
+                <li class="flex items-center"><i class="fas fa-phone-alt mr-3 text-[#E31E24]"></i> +212 5 35 55 74 16</li>
+                <li class="flex items-center"><i class="fas fa-phone-alt mr-3 text-[#E31E24]"></i> +212 6 02 80 98 88</li>
+                <li class="flex items-center"><i class="fas fa-envelope mr-3 text-[#E31E24]"></i> Eprim2000@hotmail.com</li>
+            </ul>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="700">
+            <h4 class="footer-column-title">Suivez-nous</h4>
+            <div class="social-links-wrap">
+                <a href="#" class="social-btn-box btn-fb"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-btn-box btn-ig"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-btn-box btn-wa"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="social-btn-box btn-ln"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            
+            <div class="mt-8 bg-black/20 p-4 rounded-xl border border-white/5 flex items-center gap-4">
+                <img src="./image/logo acredite.jpeg" class="h-8 opacity-80">
+                <span class="text-[9px] text-gray-500 font-bold uppercase tracking-widest">Établissement Accrédité</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-20 pt-8 border-t border-white/5 text-[10px] text-gray-500 tracking-[3px]">
+        &copy; <span id="current-year-display"></span> EPRIM MEKNÈS. TOUS DROITS RÉSERVÉS.
+        <br>
+        <span class="mt-2 inline-block opacity-30 uppercase text-[9px]">ECOLE PROFESSIONNELLE D'INFORMATIQUE ET DE MANAGEMENT</span>
+    </div>
+</footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Init Scroll Animation
+        AOS.init({ duration: 800, once: true });
+
+     // Auto update year in footer
+document.getElementById('current-year-display').textContent = new Date().getFullYear();
+
+        // UI Interactions
+        const toggleBtn = document.getElementById('ui-trigger-btn');
+        const overlayNav = document.getElementById('site-navigation');
+        const navLinks = overlayNav.querySelectorAll('a');
+
+        function toggleMenuDisplay() {
+            overlayNav.classList.toggle('is-open');
+            toggleBtn.classList.toggle('active-toggle');
+            document.body.style.overflow = overlayNav.classList.contains('is-open') ? 'hidden' : '';
+        }
+
+        toggleBtn.addEventListener('click', toggleMenuDisplay);
+        navLinks.forEach(link => link.addEventListener('click', toggleMenuDisplay));
+    </script>
+</body>
+
+
+
+<div class="fixed bottom-6 right-6 z-[9999] flex flex-col items-end font-sans">
+    
+    <div id="ai-chat-window" class="hidden mb-6 w-[350px] md:w-[400px] bg-white rounded-[2.5rem] shadow-[0_25px_60px_-15px_rgba(0,51,102,0.3)] border border-slate-100 overflow-hidden transition-all duration-500 scale-95 origin-bottom-right opacity-0">
+        
+        <div class="bg-[#003366] p-6 text-white flex justify-between items-center shadow-lg">
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center backdrop-blur-md border border-white/20">
+                        <i class="fas fa-robot text-xl"></i>
+                    </div>
+                    <span class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-4 border-[#003366] rounded-full animate-pulse"></span>
+                </div>
+                <div>
+                    <h4 class="text-sm font-black uppercase tracking-[0.2em] leading-none mb-1">EPRIM </h4>
+                    <p class="text-[10px] font-medium opacity-60 italic">Assistant Administration EPRIM</p>
+                </div>
+            </div>
+            <button onclick="toggleAIChat()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div id="chat-content" class="h-[400px] p-6 overflow-y-auto bg-slate-50/50 space-y-4 scroll-smooth">
+            <div class="flex items-start space-x-3 mb-4">
+                <div class="w-8 h-8 bg-[#E31E24] rounded-xl flex items-center justify-center text-white text-[10px] shrink-0 shadow-lg shadow-red-500/20">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="bg-white p-4 rounded-2xl rounded-tl-none shadow-sm border border-slate-100 text-slate-700 text-sm leading-relaxed">
+                    Bonjour ! Je suis l'assistant  D'EPRIM. Comment puis-je vous aider aujourd'hui ? 
+                </div>
+            </div>
+        </div>
+
+        <div class="p-5 bg-white border-t border-slate-100">
+            <div class="flex items-center bg-slate-100 rounded-2xl px-4 py-1 focus-within:ring-2 focus-within:ring-[#003366]/20 transition-all shadow-inner">
+                <input type="text" id="ai-chat-input" placeholder="Posez votre question ici..." 
+                    class="flex-1 bg-transparent border-none py-3 text-sm outline-none text-slate-700 font-medium">
+                <button onclick="sendMessage()" class="w-10 h-10 bg-[#003366] text-white rounded-xl hover:bg-[#E31E24] transition-all duration-300 shadow-lg shadow-blue-900/20 active:scale-90">
+                    <i class="fas fa-paper-plane text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <button onclick="toggleAIChat()" id="ai-bubble-main" class="group relative w-16 h-16 bg-[#003366] rounded-[1.5rem] flex items-center justify-center text-white shadow-[0_15px_40px_rgba(0,51,102,0.4)] transition-all duration-500 hover:scale-110 active:scale-95">
+        <div class="absolute inset-0 bg-[#003366] rounded-[1.5rem] animate-ping opacity-20 group-hover:bg-[#E31E24]"></div>
+        <i class="fas fa-comment-dots text-2xl group-hover:scale-0 transition-transform duration-300"></i>
+        <i class="fas fa-robot text-2xl absolute opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300"></i>
+    </button>
+</div>
+
+<style>
+    /* Professional Styling & Animations */
+    #chat-content::-webkit-scrollbar { width: 4px; }
+    #chat-content::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+    .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    #ai-chat-window.active {
+        display: block !important;
+        opacity: 1 !important;
+        transform: scale(1) !important;
+    }
+
+    #ai-bubble-main { animation: float-bubble 4s ease-in-out infinite; }
+    @keyframes float-bubble {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+
+    /* Style for Links/Buttons in Chat */
+    .ai-link-btn {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 12px 20px;
+        background: #E31E24;
+        color: white !important;
+        text-decoration: none !important;
+        border-radius: 14px;
+        font-weight: 800;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px rgba(227, 30, 36, 0.2);
+        border: none;
+    }
+
+    .ai-link-btn.maps {
+        background: #003366;
+        box-shadow: 0 8px 20px rgba(0, 51, 102, 0.2);
+    }
+
+    .ai-link-btn:hover {
+        transform: translateY(-3px) scale(1.02);
+        filter: brightness(1.1);
+    }
+</style>
+
+<script>
+/* AI LOGIC CONTROLLER */
+const EPRIM_AI = {
+    settings: {
+        links: {
+            inscription: "./inscription.html",
+            maps: "https://www.google.com/maps/place/N,+EPRIM+(%C3%89cole+Professionnelle+d'Informatique+et+de+Management),+lImm+Alhanae,+13+Rue+Ibn+Khaldoun,+Meknes+50060/@33.8961848,-5.540629,17z/data=!4m6!3m5!1s0xda0450016eb1001:0xefaaf7f810454d9c!8m2!3d33.8961848!4d-5.540629!16s%2Fg%2F11w3l2vg0w?g_ep=Eg1tbF8yMDI2MDMzMF8wIOC7DCoASAJQAg%3D%3D"
+        }
+    },
+
+    knowledge: {
+        filières: "Nous proposons des formations d'excellence en : Développement Digital, Gestion des Entreprises, Gestion Informatise. Quelle filière vous intéresse le plus ?",
+        prix: "Le paiement est mensuel. Pour découvrir nos tarifs et profiter des réductions de début d'année (incluant des cours de Français et Anglais offerts), je vous invite à passer à notre administration. C'est le meilleur moyen de discuter de votre Carriere !",
+        inscription: "C'est une excellente décision ! Vous pouvez remplir votre formulaire de pré-inscription directement ici :",
+        contact: "Vous pouvez joindre notre équipe administrative au +212 5 35 55 74 16 pour toute information complémentaire.",
+        adresse: "Nous sommes impatients de vous accueillir ! Voici notre emplacement exact à Meknès :"
+    },
+
+    generateResponse: function(input) {
+        const msg = input.toLowerCase();
+        
+        if (msg.includes("bonjour") || msg.includes("salut") || msg.includes("hello")) {
+            return "Salut ! Je suis l'assistant  d'EPRIM. Comment puis-je vous aider aujourd'hui ? ";
+        }
+        if (msg.includes("filiere") || msg.includes("etude") || msg.includes("formation") || msg.includes("specialite")) {
+            return this.knowledge.filières;
+        }
+        if (msg.includes("prix") || msg.includes("tarif") || msg.includes("mensuel") || msg.includes("argent") || msg.includes("cout")) {
+            return this.knowledge.prix;
+        }
+        if (msg.includes("inscription") || msg.includes("inscrire") || msg.includes("rejoindre")) {
+            return `${this.knowledge.inscription} <br> <a href="${this.settings.links.inscription}" target="_blank" class="ai-link-btn"><i class="fas fa-edit mr-2"></i> S'inscrire en ligne</a>`;
+        }
+        if (msg.includes("adresse") || msg.includes("lieu") || msg.includes("ou se trouve") || msg.includes("maps") || msg.includes("meknes")) {
+            return `${this.knowledge.adresse} <br> <a href="${this.settings.links.maps}" target="_blank" class="ai-link-btn maps"><i class="fas fa-map-marker-alt mr-2"></i> Ouvrir Google Maps</a>`;
+        }
+
+        // Fallback ChatGPT style
+        return "C'est une excellente question ! Pour vous donner les détails les plus précis, je vous suggère de contacter notre administration au +212 5 35 55 74 16 ou de venir nous voir directement à Hamrya. Est-ce que je peux vous aider pour autre chose ?";
+    }
+};
+
+/* UI CONTROLLER */
+function toggleAIChat() {
+    const win = document.getElementById('ai-chat-window');
+    win.classList.toggle('hidden');
+    setTimeout(() => win.classList.toggle('active'), 10);
+}
+
+function sendMessage() {
+    const inputField = document.querySelector('#ai-chat-input');
+    const chatContent = document.getElementById('chat-content');
+    const text = inputField.value.trim();
+
+    if (text !== "") {
+        // User Message
+        chatContent.innerHTML += `<div class="flex justify-end mb-4"><div class="bg-[#003366] text-white p-4 rounded-2xl rounded-tr-none text-sm shadow-md max-w-[85%] animate-fade-in font-medium">${text}</div></div>`;
+        inputField.value = "";
+        chatContent.scrollTop = chatContent.scrollHeight;
+
+        // Bot Response
+        setTimeout(() => {
+            const reply = EPRIM_AI.generateResponse(text);
+            chatContent.innerHTML += `
+                <div class="flex items-start space-x-3 mb-4 animate-fade-in">
+                    <div class="w-8 h-8 bg-[#E31E24] rounded-xl flex items-center justify-center text-white text-[10px] shrink-0 shadow-lg"><i class="fas fa-robot"></i></div>
+                    <div class="bg-white border border-slate-100 p-4 rounded-2xl rounded-tl-none text-slate-700 text-sm shadow-sm max-w-[85%] leading-relaxed">
+                        ${reply}
+                    </div>
+                </div>`;
+            chatContent.scrollTop = chatContent.scrollHeight;
+        }, 800);
+    }
+}
+
+// Enter Key Listener
+document.getElementById('ai-chat-input').addEventListener('keypress', (e) => { if(e.key === 'Enter') sendMessage(); });
+</script>
+
+
+<script src="./contact.js"></script>
+</html>

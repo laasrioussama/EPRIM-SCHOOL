@@ -1,0 +1,196 @@
+/* --- Footer Styling by Admin Oussama --- */
+.site-footer {
+    background-color: #003366;
+    color: #ffffff;
+    padding: 100px 0 40px 0;
+    position: relative;
+    margin-top: 100px;
+}
+
+.footer-wave-shape {
+    position: absolute;
+    top: -95px;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg"><path fill="%23003366" d="M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,144C672,139,768,181,864,181.3C960,181,1056,139,1152,122.7C1248,107,1344,117,1392,122.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+    background-size: cover;
+}
+
+.footer-column-title {
+    color: #ffffff;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    border-left: 4px solid #E31E24;
+    padding-left: 15px;
+}
+
+/* Social Media Grid */
+.social-links-wrap {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.social-btn-box {
+    position: relative;
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: 0.5s ease;
+    backdrop-filter: blur(5px);
+}
+
+.social-btn-box i {
+    color: #fff;
+    font-size: 18px;
+    z-index: 2;
+    transition: 0.5s;
+}
+
+/* Animation Fill */
+.social-btn-box::before {
+    content: '';
+    position: absolute;
+    bottom: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+}
+
+.social-btn-box:hover::before { bottom: 0; }
+.social-btn-box:hover { transform: translateY(-8px); border-color: transparent; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+
+/* Brands Colors */
+.btn-fb:hover::before { background: #1877F2; }
+.btn-ig:hover::before { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.btn-wa:hover::before { background: #25D366; }
+.btn-ln:hover::before { background: #0077b5; }
+
+
+
+
+
+
+
+
+
+
+
+#institutional-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999999;
+    background: #ffffff; /* White Clean Background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.loader-bg-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0) 0%, rgba(0,51,102,0.03) 100%);
+}
+
+.loader-center-content {
+    position: relative;
+    text-align: center;
+    z-index: 10;
+}
+
+/* --- THE PREMIUM SPINE LOADER --- */
+.logo-container {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.spine-spinner {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid rgba(0, 51, 102, 0.05); /* Blue background circle */
+    border-top: 2px solid #E31E24; /* Rouge EPRIM Spine */
+    border-radius: 50%;
+    animation: spineRotate 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.institutional-logo {
+    width: 160px;
+    z-index: 2;
+    animation: logoPulse 2s ease-in-out infinite alternate;
+}
+
+/* --- TYPOGRAPHY & LOADING BAR --- */
+.loader-main-title {
+    color: #003366; /* Bleu EPRIM */
+    font-size: 1.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.loading-bar-container {
+    width: 200px;
+    height: 3px;
+    background: rgba(0, 0, 0, 0.05);
+    margin: 0 auto 15px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.loading-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: #bf953f; /* Gold Progress */
+    animation: fillProgress 3s ease-in-out forwards;
+}
+
+.loader-campus-tag {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    color: #888;
+    font-weight: 700;
+}
+
+/* Animations Professional */
+@keyframes spineRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes logoPulse {
+    from { transform: scale(1); opacity: 0.9; }
+    to { transform: scale(1.05); opacity: 1; }
+}
+
+@keyframes fillProgress {
+    to { width: 100%; }
+}
+
+/* Exit Transition (The Pro Fade) */
+.loader-exit {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.1);
+    transition: all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+}

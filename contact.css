@@ -1,0 +1,276 @@
+
+
+    /* Input Styling */
+    .custom-input {
+        width: 100%;
+        padding: 1.2rem 1.5rem;
+        background: #f8fafc;
+        border-radius: 1.2rem;
+        border: 2px solid transparent;
+        outline: none;
+        transition: 0.3s;
+        font-weight: 500;
+    }
+    .custom-input:focus {
+        border-color: #003366;
+        background: white;
+        box-shadow: 0 10px 20px rgba(0,51,102,0.05);
+    }
+
+    /* Button Effect: Blue to Red */
+    .btn-pro-eprim {
+        width: 100%;
+        padding: 1.2rem;
+        background: #003366; /* Bleu Roi */
+        color: white;
+        border-radius: 1.2rem;
+        font-weight: 900;
+        letter-spacing: 2px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .btn-pro-eprim:hover {
+        background: #E31E24; /* Rouge Eprim on Hover */
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(227, 30, 36, 0.3);
+    }
+
+    /* Typed Cursor Color */
+    .typed-cursor {
+        color: white;
+        opacity: 0.5;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    /* Pulse Effect for the Red Glow */
+    @keyframes pulse-slow {
+        0%, 100% { opacity: 0.3; transform: scale(1); }
+        50% { opacity: 0.6; transform: scale(1.2); }
+    }
+    .animate-pulse {
+        animation: pulse-slow 4s ease-in-out infinite;
+    }
+
+    /* Professional Card Depth */
+    .bg-\[\#001f3f\] {
+        background: linear-gradient(145deg, #001f3f, #001226);
+    }
+
+    /* Custom Icons Hover */
+    .group\/link:hover div {
+        box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    /* Pulse Animation for the Bubble */
+    @keyframes ai-pulse {
+        0% { box-shadow: 0 0 0 0 rgba(0, 51, 102, 0.4); }
+        70% { box-shadow: 0 0 0 15px rgba(0, 51, 102, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(0, 51, 102, 0); }
+    }
+
+    #ai-bubble {
+        animation: ai-pulse 2s infinite;
+    }
+
+    #ai-bubble:hover {
+        background-color: #E31E24; /* Change to EPRIM Red on hover */
+        animation: none;
+    }
+
+    /* Show/Hide Chat Logic */
+    #ai-chat-window.active {
+        display: block;
+        opacity: 1;
+        transform: scale(1);
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /* Styling l-jiha dial contact bla cadre */
+.lg\:col-span-5 {
+    background: transparent !important; /* Bach may-bqa-ch cadre */
+    box-shadow: none !important;
+}
+
+.group:hover div {
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.text-slate-700 {
+    color: #334155;
+    transition: color 0.3s;
+}
+
+.group:hover .text-slate-700 {
+    color: #E31E24; /* Fach i-hover user, l-ktaba t-7mar */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Styling l-unite dial Contact Info */
+.contact-info-container h3 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #003366; /* Bleu EPRIM */
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
+}
+
+/* L-khit l-7mer m-farkas t-7t Contact Info */
+.contact-info-container h3::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 60px;
+    height: 6px;
+    background: #E31E24; /* Rouge EPRIM */
+    border-radius: 10px;
+}
+
+/* Style dial kol Item (Phone, Email, Maps) */
+.contact-item-luxury {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem;
+    border-radius: 1.5rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+/* Animation fach l-user k-i-7et l-mouse */
+.contact-item-luxury:hover {
+    background: rgba(0, 51, 102, 0.05);
+    transform: translateX(15px);
+}
+
+/* Style dial l-icon box */
+.icon-box-luxury {
+    width: 65px;
+    height: 65px;
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.contact-item-luxury:hover .icon-box-luxury {
+    background: #003366;
+    transform: rotate(-10deg);
+}
+
+.contact-item-luxury:hover .icon-box-luxury img {
+    filter: brightness(0) invert(1); /* T-reje3 l-icon b l-byed f l-hover */
+}
+
+/* Typography dial l-ma3loumat */
+.info-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #94a3b8;
+    letter-spacing: 1.5px;
+    margin-bottom: 2px;
+}
+
+.info-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+
+
+/* Style dial l-Items dial Contact */
+.contact-item-luxury {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.75rem;
+    border-radius: 1.25rem;
+    transition: all 0.3s ease;
+}
+
+.contact-item-luxury:hover {
+    background-color: rgba(241, 245, 249, 0.8); /* bg-slate-100 khfif */
+    transform: translateX(10px);
+}
+
+/* Style dial l-mousstach (Icon Box) */
+.icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: white;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.contact-item-luxury:hover .icon-wrapper {
+    background: #003366; /* k-i-welli bleu f l-hover */
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.contact-item-luxury:hover .icon-wrapper img {
+    filter: brightness(0) invert(1); /* Icon k-t-welli b l-byed */
+}

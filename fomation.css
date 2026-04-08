@@ -1,0 +1,248 @@
+/* Card Style */
+.formation-card {
+    background: white;
+    border-radius: 2.5rem;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    transition: all 0.4s ease;
+    border: 1px solid #f1f5f9;
+}
+
+.formation-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 40px 60px rgba(0,51,102,0.1);
+}
+
+.img-box {
+    height: 250px;
+    overflow: hidden;
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.formation-card:hover .img-box img {
+    transform: scale(1.1);
+}
+
+.card-content {
+    padding: 2rem;
+}
+
+.card-content h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #003366;
+    margin-bottom: 1rem;
+}
+
+/* Year Boxes */
+.year-box {
+    background: white;
+    padding: 3rem;
+    border-radius: 2.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    position: relative;
+}
+
+.year-badge {
+    position: absolute;
+    top: -15px;
+    right: 30px;
+    background: #003366;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 900;
+}
+
+.year-box.special .year-badge { background: #E31E24; }
+
+.year-box h4 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    color: #1e293b;
+}
+
+.program-list { list-style: none; padding: 0; }
+
+.program-list li {
+    margin-bottom: 12px;
+    font-weight: 500;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.program-list li i { color: #22c55e; }
+
+.stage-item {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px dashed #e2e8f0;
+    color: #003366 !important;
+    font-weight: 700 !important;
+}
+
+.diplome-banner {
+    margin-top: 2rem;
+    background: linear-gradient(90deg, #003366, #0055aa);
+    color: white;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.marquee-container {
+    width: 100%;
+    background: #003366; /* Bleu EPRIM */
+    padding: 20px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    margin: 40px 0;
+}
+
+.marquee-content {
+    display: inline-block;
+    animation: scroll-marquee 25s linear infinite;
+}
+
+.marquee-content span {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin: 0 40px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #E31E24; /* Point rouge bach i-fereq */
+    border-radius: 50%;
+    vertical-align: middle;
+}
+
+/* Animation Move */
+@keyframes scroll-marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Hover bach t-t-habess */
+.marquee-container:hover .marquee-content {
+    animation-play-state: paused;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.promo-banner {
+    background: linear-gradient(90deg, #E31E24 0%, #9b1317 100%); /* Rouge EPRIM */
+    color: white;
+    padding: 12px 20px;
+    position: relative;
+    z-index: 99;
+    box-shadow: 0 4px 15px rgba(227, 30, 36, 0.2);
+}
+
+.promo-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.promo-content p {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.promo-content strong {
+    color: #ffd700; /* Gold bach t-ban 10% */
+}
+
+.badge {
+    background: white;
+    color: #E31E24;
+    padding: 2px 12px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    animation: pulse 1.5s infinite;
+}
+
+.btn-inscription-sm {
+    background: #003366; /* Bleu EPRIM */
+    color: rgb(255, 255, 255);
+    padding: 8px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255,255,255,0.2);
+}
+
+.btn-inscription-sm:hover {
+    background: white;
+    color: #003366;
+    transform: scale(1.05);
+}
+
+/* Animation dial l-badge */
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .promo-content { flex-direction: column; text-align: center; gap: 10px; }
+}
+
+

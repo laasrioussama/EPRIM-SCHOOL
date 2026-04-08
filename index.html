@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPRIM - École Professionnelle Accréditée Meknès</title>
+    <link rel="icon" type="./image/logo eprim 4.jpeg" href="./image/logo eprim 4.jpeg">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="./index.css">
+    <link rel="stylesheet" href="./fomation.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
+        .brand-navy { background-color: #003366; } 
+        .brand-red-text { color: #E31E24; } 
+        .navigation-blur { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+
+        /* --- Link Hover Effect --- */
+        .nav-link-custom { position: relative; transition: 0.3s; }
+        .nav-link-custom::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -5px; left: 0; background-color: #E31E24; transition: 0.3s;
+        }
+        .nav-link-custom:hover::after { width: 100%; }
+
+        /* --- Full Screen Overlay --- */
+        #site-navigation {
+            position: fixed; top: 0; right: -100%; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #003366 0%, #001a33 100%);
+            z-index: 100; transition: right 0.6s cubic-bezier(0.77,0.2,0.05,1.0);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        #site-navigation.is-open { right: 0; }
+        #site-navigation a {
+            font-size: 2.2rem; font-weight: 700; color: white; margin: 1.2rem 0;
+            opacity: 0; transform: translateY(30px); transition: 0.4s ease;
+        }
+        #site-navigation.is-open a { opacity: 1; transform: translateY(0); }
+
+        /* Toggle Box Custom */
+        .ui-menu-toggle { cursor: pointer; z-index: 110; position: relative; padding: 5px; }
+        .ui-menu-toggle div { width: 28px; height: 3px; background-color: #003366; margin: 6px; transition: 0.4s; }
+        .active-toggle .bar-top { transform: rotate(-45deg) translate(-6px, 7px); background-color: white; }
+        .active-toggle .bar-mid { opacity: 0; }
+        .active-toggle .bar-bot { transform: rotate(45deg) translate(-6px, -7px); background-color: white; }
+
+        /* --- Cards UI --- */
+        .course-wrapper { position: relative; overflow: hidden; border-radius: 20px; }
+        .course-wrapper img { transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .course-overlay {
+            position: absolute; inset: 0; background: rgba(0, 0, 0, 0); 
+            transition: 0.4s ease; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+        }
+        .course-wrapper:hover img { transform: scale(1.1); filter: brightness(0.4); }
+        .course-wrapper:hover .course-overlay { background: rgba(0, 0, 0, 0.5); }
+
+        .btn-action-more {
+            opacity: 0; transform: translateY(30px); transition: 0.4s ease;
+            background-color: white; color: #003366; padding: 12px 28px;
+            border-radius: 50px; font-weight: 700;
+        }
+        .course-wrapper:hover .btn-action-more { opacity: 1; transform: translateY(0); }
+        .btn-action-more:hover { background-color: #E31E24 !important; color: white !important; }
+
+        /* --- Footer Wave Decoration --- */
+        .wave-container {
+            position: absolute; top: -99px; left: 0; width: 100%; height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg"><path fill="%23003366" d="M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,144C672,139,768,181,864,181.3C960,181,1056,139,1152,122.7C1248,107,1344,117,1392,122.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+        }
+
+        /* Float WhatsApp Animation */
+        .wa-float-btn {
+            position: fixed; bottom: 30px; right: 30px;
+            background-color: #25d366; color: white;
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 30px; z-index: 1000;
+            animation: float-effect 3s infinite ease-in-out, pulse-green-effect 2s infinite;
+        }
+        @keyframes float-effect { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes pulse-green-effect { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+<div id="institutional-loader">
+    <div class="loader-bg-vignette"></div>
+    
+    <div class="loader-center-content">
+        <div class="logo-container">
+            <div class="spine-spinner"></div>
+            
+            <img src="image/logo eprim 4.jpeg" alt="EPRIM Logo" class="institutional-logo">
+        </div>
+        
+        <div class="text-reveal-box">
+            <h1 class="loader-main-title">Votre avenir commence ici</h1>
+            <div class="loading-bar-container">
+                <div class="loading-bar-fill"></div>
+            </div>
+            <p class="loader-campus-tag">EPRIM MEKNÈS — ECOLE PROFESSIONNELLE</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.addEventListener('load', () => {
+    const loader = document.getElementById('institutional-loader');
+    
+    // Khalliha 3.5 seconds bach t-ban l-hibba dial l-ecole
+    setTimeout(() => {
+        loader.classList.add('loader-exit');
+        
+        // Msah l-loader kamel bach l-menu i-welli kheddam n-9i
+        setTimeout(() => {
+            loader.remove();
+        }, 800);
+    }, 3500);
+});
+</script>
+
+
+
+    <a href="https://wa.me/212602809888" class="wa-float-btn shadow-2xl" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <nav class="navigation-blur sticky top-0 z-50 py-4 px-8 flex justify-between items-center border-b border-gray-100">
+        <div data-aos="fade-right" data-aos-duration="1000">
+            <img src="./image/logo eprim 4.jpeg" alt="Logo EPRIM" class="h-14 md:h-16">
+        </div>
+        
+        <div class="hidden md:flex space-x-12 font-bold text-gray-600 uppercase text-xs tracking-widest">
+            <a href="./index.html" class="nav-link-custom" data-aos="fade-down" data-aos-delay="200">Accueil</a>
+            <a href="./Formation.html" class="nav-link-custom" data-aos="fade-down" data-aos-delay="400">Formations</a>
+            <a href="./contact.html" class="nav-link-custom" data-aos="fade-down" data-aos-delay="600">Contact</a>
+            <a href="./inscription.html" class="nav-link-custom" data-aos="fade-down" data-aos-delay="600">Inscription</a>
+        </div>
+        
+        <div class="flex items-center space-x-6" data-aos="fade-left" data-aos-duration="1000">
+            <img src="./image/logo acredite.jpeg" alt="Accrédité par l'État" class="h-10 hidden lg:block border-r pr-6 border-gray-200">
+            <div class="ui-menu-toggle" id="ui-trigger-btn">
+                <div class="bar-top"></div>
+                <div class="bar-mid"></div>
+                <div class="bar-bot"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="site-navigation">
+        <a href="./index.html" style="transition-delay: 0.1s;">ACCUEIL</a>
+        <a href="./Formation.html" style="transition-delay: 0.2s;">FORMATIONS</a>
+        <a href="./contact.html" style="transition-delay: 0.3s;">CONTACT</a>
+       <a href="./inscription.html" style="transition-delay: 0.3s;">Inscription</a>
+        <img src="./image/logo eprim 4.jpeg" class="h-16 mt-20 bg-white p-3 rounded-lg shadow-xl">
+    </div>
+
+    <section class="min-h-[85vh] flex items-center justify-center text-center px-6 bg-white overflow-hidden">
+        <div data-aos="zoom-out" data-aos-duration="1200">
+            <h1 class="text-5xl md:text-7xl font-bold text-gray-900 mb-6 tracking-tighter uppercase">
+                L'EXCELLENCE POUR <br><span class="brand-red-text">VOTRE AVENIR</span>
+            </h1>
+            <p class="text-lg text-gray-500 max-w-2xl mx-auto mb-10 font-light">
+                Rejoignez EPRIM Meknès, l'établissement privé accrédité par l'État spécialisé en Informatique et Management
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-5">
+                <a href="./Formation.html" class="brand-navy text-white px-12 py-4 rounded-full font-bold shadow-xl hover:scale-105 transition-all">
+                    NOS FILIÈRES
+                </a>
+                <a href="./inscription.html" class="border-2 border-gray-900 px-12 py-4 rounded-full font-bold hover:bg-gray-900 hover:text-white transition-all">
+                    INSCRIPTION
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="formations" class="py-24 bg-gray-100 px-8">
+        <div class="container mx-auto">
+            <div class="text-center mb-20" data-aos="fade-down">
+                <h2 class="text-3xl font-bold text-blue-900 uppercase">Nos Filières de Formation</h2>
+                <div class="w-20 h-1 bg-red-600 mx-auto mt-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="course-wrapper shadow-xl bg-white" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600" class="w-full h-80 object-cover">
+                    <div class="course-overlay px-6">
+                        <h3 class="text-white text-xl font-bold mb-4">Développement Informatique</h3>
+                        <button class="btn-action-more" onclick="goToFormation()">Savoir Plus</button>
+                    </div>
+                    <div class="p-4 text-center font-bold text-blue-900 uppercase text-xs">Développement Informatique</div>
+                </div>
+                <div class="course-wrapper shadow-xl bg-white" data-aos="fade-up" data-aos-delay="200">
+                    <img src="./image/gestion des entreprises.jpg" class="w-full h-80 object-cover">
+                    <div class="course-overlay px-6">
+                        <h3 class="text-white text-xl font-bold mb-4">Gestion des Entreprises </h3>
+                        <button class="btn-action-more" onclick="goToFormation()">Savoir Plus</button>
+                    </div>
+                    <div class="p-4 text-center font-bold text-blue-900 uppercase text-xs">Gestion Des Entreprises</div>
+                </div>
+                <div class="course-wrapper shadow-xl bg-white" data-aos="fade-up" data-aos-delay="300">
+                    <img src="./image/gestion formatisee.jpg" class="w-full h-80 object-cover">
+                    <div class="course-overlay px-6">
+                        <h3 class="text-white text-xl font-bold mb-4">Gestion informatisée</h3>
+                        <button class="btn-action-more" onclick="goToFormation()">Savoir Plus</button>
+                    </div>
+                    <div class="p-4 text-center font-bold text-blue-900 uppercase text-xs">Gestion informatisée</div>
+                </div>
+                <div class="course-wrapper shadow-xl bg-white" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600" class="w-full h-80 object-cover">
+                    <div class="course-overlay px-6">
+                        <h3 class="text-white text-xl font-bold mb-4">Formation Professionnelle </h3>
+                        <button class="btn-action-more" onclick="goToFormation()">Savoir Plus</button>
+                    </div>
+                    <div class="p-4 text-center font-bold text-blue-900 uppercase text-xs">Une Formation allant de Bac+2 a Bac+5</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <div class="marquee-container">
+    <div class="marquee-content">
+        <span>FORMATION ACCRÉDITÉE</span>
+        <span class="dot"></span>
+        <span>EXPERTISE DIGITALE</span>
+        <span class="dot"></span>
+        <span>AVENIR PROFESSIONNEL</span>
+        <span class="dot"></span>
+        <span>EPRIM MEKNÈS</span>
+        <span class="dot"></span>
+        <span>GESTION DES ENTREPRISES</span>
+          <span class="dot"></span>
+          <span>DEVELOPPEMENT INFORMATIQUE</span>
+        <span class="dot"></span>
+        <span>FORMATION ACCRÉDITÉE</span>
+        <span class="dot"></span>
+        <span>EXPERTISE DIGITALE</span>
+        <span class="dot"></span>
+        <span>AVENIR PROFESSIONNEL</span>
+        <span class="dot"></span>
+        <span>EPRIM MEKNÈS</span>
+        <span class="dot"></span>
+        <span>STAGES GARANTIS</span>
+        <span class="dot"></span>
+       
+    </div>
+</div>
+
+  <footer class="site-footer">
+    <div class="footer-wave-shape"></div>
+    
+    <div class="container mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+        
+        <div data-aos="fade-up" data-aos-delay="100">
+            <img src="./image/logo eprim 4.jpeg" class="h-14 mb-6 bg-white p-2 rounded shadow-lg">
+            <p class="text-gray-400 text-sm leading-relaxed font-light">
+                L'excellence en formation digitale à Meknès. Forgez votre avenir avec un diplôme accrédité par l'État
+            </p>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="300">
+            <h4 class="footer-column-title">Navigation</h4>
+            <ul class="space-y-3 text-gray-400 text-sm">
+                <li><a href="./index.html" class="hover:text-white transition-all">Accueil</a></li>
+                <li><a href="./Formation.html" class="hover:text-white transition-all">Nos Filières</a></li>
+                <li><a href="./inscription.html" class="hover:text-white transition-all">Inscription</a></li>
+                <li><a href="./contact.html" class="hover:text-white transition-all">Contact</a></li>
+            </ul>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="500">
+            <h4 class="footer-column-title">Contact </h4>
+            <ul class="space-y-4 text-gray-400 text-sm">
+                <li class="flex items-center"><i class="fas fa-map-marker-alt mr-3 text-[#E31E24]"></i> Meknès, Maroc, Avenue Ibn khaldoune </li>
+                <li class="flex items-center"><i class="fas fa-phone-alt mr-3 text-[#E31E24]"></i> +212 5 35 55 74 16</li>
+                <li class="flex items-center"><i class="fas fa-phone-alt mr-3 text-[#E31E24]"></i> +212 6 02 80 98 88</li>
+                <li class="flex items-center"><i class="fas fa-envelope mr-3 text-[#E31E24]"></i> Eprim2000@hotmail.com</li>
+            </ul>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="700">
+            <h4 class="footer-column-title">Suivez-nous</h4>
+            <div class="social-links-wrap">
+                <a href="#" class="social-btn-box btn-fb"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-btn-box btn-ig"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-btn-box btn-wa"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="social-btn-box btn-ln"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            
+            <div class="mt-8 bg-black/20 p-4 rounded-xl border border-white/5 flex items-center gap-4">
+                <img src="./image/logo acredite.jpeg" class="h-8 opacity-80">
+                <span class="text-[9px] text-gray-500 font-bold uppercase tracking-widest">Établissement Accrédité</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-20 pt-8 border-t border-white/5 text-[10px] text-gray-500 tracking-[3px]">
+        &copy; <span id="current-year-display"></span> EPRIM MEKNÈS. TOUS DROITS RÉSERVÉS.
+        <br>
+        <span class="mt-2 inline-block opacity-30 uppercase text-[9px]">ECOLE PROFESSIONNELLE D'INFORMATIQUE ET DE MANAGEMENT</span>
+    </div>
+</footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Init Scroll Animation
+        AOS.init({ duration: 800, once: true });
+
+     // Auto update year in footer
+document.getElementById('current-year-display').textContent = new Date().getFullYear();
+
+        // UI Interactions
+        const toggleBtn = document.getElementById('ui-trigger-btn');
+        const overlayNav = document.getElementById('site-navigation');
+        const navLinks = overlayNav.querySelectorAll('a');
+
+        function toggleMenuDisplay() {
+            overlayNav.classList.toggle('is-open');
+            toggleBtn.classList.toggle('active-toggle');
+            document.body.style.overflow = overlayNav.classList.contains('is-open') ? 'hidden' : '';
+        }
+
+        toggleBtn.addEventListener('click', toggleMenuDisplay);
+        navLinks.forEach(link => link.addEventListener('click', toggleMenuDisplay));
+        
+        function goToFormation() {
+            window.location.href = "./Formation.html";
+        }
+    </script>
+</body>
+</html>
